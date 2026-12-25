@@ -8,7 +8,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-black py-4">
+    <footer className="w-full bg-[#0d0d0d] py-8">
       <div className="flex flex-col items-center justify-center space-y-4 md:flex-row md:space-y-0 md:space-x-6">
         <a
           href="https://github.com/Ronhawes"
@@ -16,7 +16,7 @@ const Footer = () => {
           rel="noreferrer"
         >
           <AiOutlineGithub
-            className="text-white hover:text-teal-400 transition-transform hover:-translate-y-1 cursor-pointer"
+            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
             size={35}
           />
         </a>
@@ -26,7 +26,7 @@ const Footer = () => {
           rel="noreferrer"
         >
           <AiOutlineTwitter
-            className="text-white hover:text-teal-400 transition-transform hover:-translate-y-1 cursor-pointer"
+            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
             size={35}
           />
         </a>
@@ -36,7 +36,7 @@ const Footer = () => {
           rel="noreferrer"
         >
           <AiOutlineLinkedin
-            className="text-white hover:text-teal-400 transition-transform hover:-translate-y-1 cursor-pointer"
+            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
             size={35}
           />
         </a>
@@ -46,7 +46,7 @@ const Footer = () => {
           rel="noreferrer"
         >
           <AiOutlineYoutube
-            className="text-white hover:text-teal-400 transition-transform hover:-translate-y-1 cursor-pointer"
+            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
             size={35}
           />
         </a>

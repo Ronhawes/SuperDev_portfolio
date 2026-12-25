@@ -63,8 +63,8 @@ const ContactForm = () => {
   };
 
   return (
-  <div className="min-h-screen flex items-center justify-center p-2">
-    <div className="w-full max-w-2xl p-4 sm:p-8 rounded-2xl border border-white/30 shadow-2xl bg-white/10 backdrop-blur-lg text-black space-y-6">
+  <div className="min-h-screen flex items-center justify-center px-4 pb-12 pt-28">
+    <div className="w-full max-w-2xl p-4 sm:p-8 rounded-[2rem] bg-[#161616] text-white space-y-6">
 
       {!showForm ? (
         <div className="text-center">
@@ -77,7 +77,7 @@ const ContactForm = () => {
               className="rounded-full shadow-lg"
             />
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 text-teal-300">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mt-4 text-white">
             Have an Idea?
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white mb-4">
@@ -85,25 +85,25 @@ const ContactForm = () => {
           </p>
           <button
             onClick={() => setShowForm(true)}
-            className="px-6 py-3 bg-black hover:bg-gray-800 text-white rounded-lg font-semibold shadow"
+            className="px-6 py-3 font-semibold transition rounded-full bg-[#ff5c00] text-black hover:bg-[#ff7424]"
           >
             Contact Me
           </button>
         </div>
       ) : (
-        <div ref={formRef}>
+        <div ref={formRef} className="scroll-mt-28">
           
-        <div ref={formRef} className="flex justify-center max-w-4xl items-center flex-col text-white space-y-4">
+        <div className="flex justify-center max-w-4xl items-center flex-col text-white space-y-4">
           <Magnet padding={150} disabled={false} magnetStrength={150}>
             <div className=''>
             <form
               onSubmit={handleSubmit}
-              className=""
+              className="w-[min(28rem,75vw)]"
             >
               <h2 className="text-xl sm:text-2xl font-bold text-center mb-4">
                 <Magnet padding={50} disabled={false} magnetStrength={150}>
-                  <p className="text-2xl sm:text-3xl text-teal-300">
-                    Contact <span className="text-white font-bold">Me</span>!
+                  <p className="text-2xl sm:text-3xl text-white">
+                    Contact <span className="font-bold text-[#ff5c00]">Me</span>
                   </p>
                 </Magnet>
               </h2>
@@ -123,7 +123,7 @@ const ContactForm = () => {
   name={id}
   id={id}
   required
-  className="w-full border border-white/20 rounded px-10 py-3 bg-white/20 backdrop-blur-sm text-black placeholder:text-black/60"
+  className="w-full rounded-xl border border-white/20 bg-[#0d0d0d] px-4 py-3 text-white focus:border-[#ff5c00] focus:outline-none focus:ring-1 focus:ring-[#ff5c00]"
 />
 
                   
@@ -139,7 +139,7 @@ const ContactForm = () => {
                   id="website_functionality"
                   required
                   rows={4}
-                  className="w-full border border-white/20 rounded px-3 py-2 bg-white/20 backdrop-blur-sm text-black placeholder:text-black/60"
+                  className="w-full rounded-xl border border-white/20 bg-[#0d0d0d] px-4 py-3 text-white focus:border-[#ff5c00] focus:outline-none focus:ring-1 focus:ring-[#ff5c00]"
                 ></textarea>
               </div>
 
@@ -150,16 +150,17 @@ const ContactForm = () => {
     
     <button
       type="submit"
-      className={`px-6 py-3 text-white rounded-lg font-semibold shadow-lg transition ${
-        submitted ? 'bg-green-600' : 'bg-black hover:bg-gray-800'
+      className={`px-6 py-3 rounded-full font-semibold transition ${
+        submitted ? 'bg-green-600 text-white' : 'bg-[#ff5c00] text-black hover:bg-[#ff7424]'
       }`}
       disabled={loading || submitted}
     >
       {submitted ? 'Submitted Successfully ✅' : loading ? 'Sending...' : 'Submit'}
     </button>
     <button
+      type="button"
       onClick={() => setShowForm(false)}
-      className="text-sm text-teal-600 hover:text-red-800 font-semibold"
+      className="text-sm text-white/80 hover:text-white font-semibold"
     >
       X Close
     </button>

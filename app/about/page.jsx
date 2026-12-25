@@ -19,9 +19,9 @@ export default function AboutPage() {
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 text-left md:max-w-5xl">
       <div className="flex flex-col space-y-6 py-24 sm:px-28 sm:py-28 md:space-y-0">
-        <h1 className="about-fade text-7xl font-bold text-teal-400 md:pb-6 md:text-6xl">
+        <h1 className="about-fade pb-2 text-5xl font-bold tracking-tight text-white md:pb-6 md:text-7xl">
           <Magnet padding={50} disabled={false} magnetStrength={80}>
-    <p className="text-7xl">About <span className="text-blue-600 font-bold">Me</span>!</p>
+    <span>About <span className="text-[#ff5c00]">Me</span></span>
   </Magnet>
         </h1>
         <div className="about-fade flex flex-col space-y-8 sm:items-center sm:justify-center md:flex-row md:space-y-0 md:space-x-6">
@@ -31,7 +31,7 @@ export default function AboutPage() {
               alt="Ronnie Maganga headshot"
               width={400}
               height={400}
-              className="rounded-lg shadow-2xl"
+              className="rounded-[2rem]"
             />
           </div>
           <div className="about-fade text-white md:text-2xl md:mt-2 md:w-1/2">
@@ -46,7 +46,7 @@ export default function AboutPage() {
             <p className="
              leading-8">
               I believe in a growth mindset and that{" "}
-              <span className="font-bold text-teal-400">
+              <span className="font-bold text-[#ff5c00]">
                 giving up is never an option.
               </span>{" "}
               This philosophy guides both my personal and professional journey.

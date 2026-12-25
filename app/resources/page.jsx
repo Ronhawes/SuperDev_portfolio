@@ -105,17 +105,17 @@ export default function ResourcesPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-4 sm:px-6 lg:px-12 py-16 text-teal-400">
-      <h1 className="fade-in text-3xl sm:text-4xl md:text-5xl font-bold text-teal-400 mb-6">
-        Skills.
+    <main className="mx-auto min-h-screen max-w-7xl px-4 sm:px-6 lg:px-12 py-24 sm:py-32 text-white">
+      <h1 className="fade-in text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white mb-4">
+        Skills<span className="text-[#ff5c00]">.</span>
       </h1>
-      <p className="fade-in text-base sm:text-xl md:text-2xl text-neutral-300 mb-12">
+      <p className="fade-in max-w-2xl text-lg md:text-xl text-white/80 mb-12">
         A collection of essential development skills and tools I frequently use.
       </p>
 
       <div ref={ref} className="relative">
         {/* Vertical Line (hidden on small screens) */}
-        <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-0 h-full border-l-2 border-neutral-500"></div>
+        <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-0 h-full border-l-2 border-white/15"></div>
 
         <div className="space-y-16">
           {rows.map((pair, rowIdx) => (
@@ -125,14 +125,14 @@ export default function ResourcesPage() {
             >
               {/* Timeline Circle */}
               <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-10">
-                <div className="w-4 h-4 rounded-full bg-neutral-500 opacity-80" />
+                <div className="w-4 h-4 rounded-full bg-[#ff5c00]" />
               </div>
 
               {pair.map((item, colIdx) =>
                 item.name ? (
                   <div
                     key={colIdx}
-                    className={`resource-box w-full md:w-1/2 min-h-[200px] p-6 sm:p-10 rounded-xl bg-black shadow-2xl transition-all duration-300 hover:scale-[1.02] ${
+                    className={`resource-box w-full md:w-1/2 min-h-[200px] p-6 sm:p-10 rounded-[2rem] bg-[#161616] ${
                       colIdx % 2 === 0
                         ? "order-last md:order-first"
                         : "order-first md:order-last"
@@ -142,11 +142,11 @@ export default function ResourcesPage() {
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-2xl sm:text-3xl font-bold underline hover:text-teal-400"
+                      className="text-2xl sm:text-3xl font-bold underline decoration-[#ff5c00] decoration-2 underline-offset-8 hover:text-[#ff7424]"
                     >
                       {item.name}
                     </a>
-                    <p className="mt-3 sm:mt-4 text-base sm:text-lg text-neutral-300">
+                    <p className="mt-3 sm:mt-4 text-base sm:text-lg text-white/80">
                       {item.description}
                     </p>
                   </div>

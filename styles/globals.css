@@ -1,3 +1,41 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Home hero: the portrait is multiplied into the gradient so its plain wall
+   takes on the background colour, and its edges are masked to hide the frame. */
+.hero {
+  background: linear-gradient(100deg, #ff7a2e 0%, #ff4a1c 48%, #a3201f 74%, #3d1019 100%);
+}
+
+.hero-photo {
+  top: 3.5rem;
+  left: 50%;
+  width: min(100%, 34rem);
+  height: 27rem;
+  transform: translateX(-50%);
+  filter: grayscale(1) contrast(1.15) brightness(1.4);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 35%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-shade {
+  background: linear-gradient(to bottom, transparent 25%, rgb(13 5 5 / 0.88) 75%);
+}
+
+@media (min-width: 1024px) {
+  .hero-photo {
+    width: auto;
+    height: calc(100% - 3.5rem);
+    aspect-ratio: 715 / 617;
+    -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 36%, #000 72%, transparent 96%), linear-gradient(to bottom, transparent, #000 10%);
+    mask-image: linear-gradient(to right, transparent 8%, #000 36%, #000 72%, transparent 96%), linear-gradient(to bottom, transparent, #000 10%);
+  }
+
+  .hero-shade {
+    background: linear-gradient(to bottom, transparent 50%, rgb(13 5 5 / 0.8) 100%);
+  }
+}
