@@ -42,7 +42,7 @@ export default function ProjectsPage() {
               description: 'Designed and developed a padel tournament platform with event schedules, player registration, live matches, results and rankings.'
             },
               {
-              href: 'https://myportfolio09.vercel.app/projects',
+              href: 'https://themaganga.onrender.com/',
               icon: <FaUserGraduate size={50} className="text-[#ff5c00]" />,
               title: 'Myportfolio',
               description: 'Designed and developed an interactive platform for my portfolio and projects tracking'
@@ -50,7 +50,7 @@ export default function ProjectsPage() {
               {
               href: 'https://progenpadelbooking.vercel.app/',
               icon: <SiRacket size={50} className="text-[#ff5c00]" />,
-              title: 'ProGenPadel',
+              title: 'PadelBooking',
               description: 'Designed and developed an interactive platform with dynamic back-end and front-end for seamless booking and registration. still under development'
             }, 
               {
