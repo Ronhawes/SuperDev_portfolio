@@ -48,7 +48,7 @@ export default function ProjectsPage() {
               description: 'Designed and developed an interactive platform for my portfolio and projects tracking'
             },
               {
-              href: 'https://progenpadelbooking.vercel.app/',
+              href: 'https://padeleastafricaa.onrender.com/',
               icon: <SiRacket size={50} className="text-[#ff5c00]" />,
               title: 'PadelBooking',
               description: 'Designed and developed an interactive platform with dynamic back-end and front-end for seamless booking and registration. still under development'
