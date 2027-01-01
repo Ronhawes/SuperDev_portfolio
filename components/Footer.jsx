@@ -1,58 +1,24 @@
-import React from "react";
-import {
-  AiOutlineGithub,
-  AiOutlineTwitter,
-  AiOutlineLinkedin,
-  AiOutlineYoutube,
-} from "react-icons/ai";
+import { socials } from "@/lib/socials";
 
-const Footer = () => {
-  return (
-    <footer className="w-full bg-[#0d0d0d] py-8">
-      <div className="flex flex-col items-center justify-center space-y-4 md:flex-row md:space-y-0 md:space-x-6">
-        <a
-          href="https://github.com/Ronhawes"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <AiOutlineGithub
-            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
-            size={35}
-          />
-        </a>
-        <a
-          href="https://twitter.com/Ronhawes01"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <AiOutlineTwitter
-            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
-            size={35}
-          />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/ronnie-maganga-a63b7b23a"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <AiOutlineLinkedin
-            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
-            size={35}
-          />
-        </a>
-        <a
-          href="https://www.youtube.com/@ronhawes3453"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <AiOutlineYoutube
-            className="text-white hover:text-[#ff5c00] transition-transform hover:-translate-y-1 cursor-pointer"
-            size={35}
-          />
-        </a>
-      </div>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="flex flex-col items-center justify-between gap-6 px-6 py-8 text-sm text-white/70 md:flex-row">
+    <p>Ronnie Maganga, Software Engineer</p>
+    <ul className="flex gap-6">
+      {socials.map(({ name, href, Icon }) => (
+        <li key={name}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="block text-white transition-colors hover:text-[#ff5c00]"
+          >
+            <span className="sr-only">{name}</span>
+            <Icon aria-hidden="true" size={28} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </footer>
+);
 
 export default Footer;

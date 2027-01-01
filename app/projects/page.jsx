@@ -1,88 +1,105 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
-import Link from 'next/link';
-import anime from 'animejs';
-import { SiRacket } from "react-icons/si";;
-import { MdFeedback, MdSportsTennis } from 'react-icons/md';
-import { FaUserGraduate } from "react-icons/fa";
-import { IoTennisball } from "react-icons/io5";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { HiArrowRight } from "react-icons/hi";
+import { projects } from "@/lib/projects";
+import { useFrame } from "@/hooks/useFrame";
 
 export default function ProjectsPage() {
-  const cardsRef = useRef([]);
+  const list = useRef(null);
+  const preview = useRef(null);
+  const position = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+  const [active, setActive] = useState(null);
 
-  useEffect(() => {
-    anime({
-      targets: cardsRef.current,
-      translateY: [50, 0],
-      opacity: [0, 1],
-      delay: anime.stagger(200),
-      duration: 1000,
-      easing: 'easeOutExpo',
-    });
-  }, []);
+  // The preview trails the cursor and leans into the direction of travel.
+  useFrame(list, (delta) => {
+    const p = position.current;
+    const ease = Math.min(delta * 9, 1);
+    const lag = p.targetX - p.x;
+    p.x += lag * ease;
+    p.y += (p.targetY - p.y) * ease;
+    const tilt = Math.max(-10, Math.min(10, lag * 0.05));
+    preview.current.style.transform = `translate(-50%, -50%) translate3d(${p.x}px, ${p.y}px, 0) rotate(${tilt}deg)`;
+  });
+
+  const moveTo = (x, y, jump) => {
+    const p = position.current;
+    p.targetX = x;
+    p.targetY = y;
+    if (jump) {
+      p.x = x;
+      p.y = y;
+    }
+  };
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-4 sm:px-6 md:px-12 py-12">
-      <div className="py-12 sm:py-20">
-        <h1 className="pb-4 text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white">
-          Projects<span className="text-[#ff5c00]">.</span>
-        </h1>
-        <p className="pb-8 max-w-2xl text-lg md:text-xl text-white/80">
-          Here are a few side projects I have been working on to improve my coding skills.
-        </p>
+    <main className="mx-auto min-h-screen max-w-7xl px-6 pb-24 pt-32 text-white xl:px-12">
+      <h1 className="text-5xl font-medium tracking-tight md:text-7xl">Projects</h1>
+      <p className="mt-6 max-w-xl text-lg text-white/80">
+        Here are a few side projects I have been working on to improve my coding
+        skills.
+      </p>
 
-        <section>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-              href: 'https://padelhuz-1.onrender.com/',
-              icon: <MdSportsTennis size={50} className="text-[#ff5c00]" />,
-              title: 'PadelHuz',
-              description: 'Designed and developed a padel tournament platform with event schedules, player registration, live matches, results and rankings.'
-            },
-              {
-              href: 'https://themaganga.onrender.com/',
-              icon: <FaUserGraduate size={50} className="text-[#ff5c00]" />,
-              title: 'Myportfolio',
-              description: 'Designed and developed an interactive platform for my portfolio and projects tracking'
-            },
-              {
-              href: 'https://padeleastafricaa.onrender.com/',
-              icon: <SiRacket size={50} className="text-[#ff5c00]" />,
-              title: 'PadelBooking',
-              description: 'Designed and developed an interactive platform with dynamic back-end and front-end for seamless booking and registration. still under development'
-            }, 
-              {
-              href: 'https://leachcoach09.vercel.app/',
-              icon: < IoTennisball size={50} className="text-[#ff5c00]" />,
-              title: 'AthleteCoach Profile',
-              description: 'Designed and developed an interactive platform for a coach and player and seamless booking and registration '
-            },{
-              href: 'https://feedbackcardanalyserke.netlify.app/',
-              icon: <MdFeedback size={50} className="text-[#ff5c00]" />,
-              title: 'FeedbackCardAnalyser',
-              description: 'Developed an interactive platform with a dynamic back-end and front-end functionality for interactive subscriptions and card generation.'
-            }].map((project, index) => (
-              <Link href={project.href} target="_blank" key={index}>
-                <div
-                  ref={(el) => (cardsRef.current[index] = el)}
-                  className="h-full rounded-[2rem] bg-[#161616] p-6 sm:p-8 md:p-10 transition-colors hover:bg-[#202020]"
-                >
-                  <div className="flex flex-col items-center space-y-4 text-center">
-                    {project.icon}
-                    <h2 className="text-xl sm:text-2xl font-bold text-white">
-                      {project.title}
-                    </h2>
-                    <p className="text-sm sm:text-base text-white/80">
-                      {project.description}
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
+      <ul
+        ref={list}
+        className="mt-16 border-b border-white/20"
+        onPointerLeave={() => setActive(null)}
+      >
+        {projects.map(({ title, href, description, images }, index) => (
+          <li key={title} className="border-t border-white/20">
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              onPointerEnter={(event) => {
+                if (event.pointerType === "touch") return;
+                moveTo(event.clientX, event.clientY, active === null);
+                setActive(index);
+              }}
+              onPointerMove={(event) => moveTo(event.clientX, event.clientY)}
+              className={`group grid gap-x-10 gap-y-4 py-8 transition-opacity duration-300 lg:grid-cols-[1.3fr_1fr_auto] lg:items-center lg:py-10 ${
+                active !== null && active !== index ? "lg:opacity-40" : ""
+              }`}
+            >
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-3xl bg-[#161616] lg:hidden">
+                <Image src={images[0]} alt="" fill sizes="(min-width: 1024px) 1px, 100vw" className="object-cover" />
+              </span>
+              <h2 className="break-words text-3xl font-medium tracking-tight transition-transform duration-300 md:text-5xl lg:group-hover:translate-x-3">
+                {title}
+              </h2>
+              <p className="text-white/80">{description}</p>
+              <span className="hidden h-12 w-12 place-items-center rounded-full border border-white/50 transition-colors group-hover:bg-white group-hover:text-black lg:grid">
+                <HiArrowRight aria-hidden="true" className="-rotate-45" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div
+        ref={preview}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-20 hidden lg:block"
+      >
+        <div
+          className={`relative aspect-[4/3] w-[24rem] overflow-hidden rounded-3xl bg-[#161616] transition duration-300 ${
+            active === null ? "scale-75 opacity-0" : "scale-100 opacity-100"
+          }`}
+        >
+          {projects.map(({ title, images }, index) => (
+            <Image
+              key={title}
+              src={images[0]}
+              alt=""
+              fill
+              sizes="384px"
+              className={`object-cover transition-opacity duration-300 ${
+                active === index ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </main>
   );

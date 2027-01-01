@@ -19,7 +19,7 @@ export default function AboutPage() {
   return (
     <main className="mx-auto min-h-screen max-w-3xl px-6 text-left md:max-w-5xl">
       <div className="flex flex-col space-y-6 py-24 sm:px-28 sm:py-28 md:space-y-0">
-        <h1 className="about-fade pb-2 text-5xl font-bold tracking-tight text-white md:pb-6 md:text-7xl">
+        <h1 className="about-fade pb-2 text-5xl font-medium tracking-tight text-white md:pb-6 md:text-7xl">
           <Magnet padding={50} disabled={false} magnetStrength={80}>
     <span>About <span className="text-[#ff5c00]">Me</span></span>
   </Magnet>

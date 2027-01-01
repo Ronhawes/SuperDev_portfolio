@@ -106,7 +106,7 @@ export default function ResourcesPage() {
 
   return (
     <main className="mx-auto min-h-screen max-w-7xl px-4 sm:px-6 lg:px-12 py-24 sm:py-32 text-white">
-      <h1 className="fade-in text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-white mb-4">
+      <h1 className="fade-in text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-medium tracking-tight text-white mb-4">
         Skills<span className="text-[#ff5c00]">.</span>
       </h1>
       <p className="fade-in max-w-2xl text-lg md:text-xl text-white/80 mb-12">

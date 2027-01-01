@@ -1,28 +1,31 @@
-"use client"
 import "../styles/globals.css"
-import React from "react"
-import { Plus_Jakarta_Sans } from "next/font/google"
+import { Inter_Tight } from "next/font/google"
 import { Navbar } from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import Social from "@/components/Social"
-import { usePathname } from "next/navigation"
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" })
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+})
+
+export const metadata = {
+  title: "Ronnie Maganga",
+  description:
+    "Software Engineer building scalable, high-performance applications, from backend architecture to the interface.",
+  icons: { icon: "/favicon.ico" },
+}
 
 export default function RootLayout({ children }) {
-  const pathname = usePathname()
-  const isHome = pathname === "/"
-
   return (
     <html lang="en">
-      <head />
+      {/* overflow-x: clip, not hidden, so sticky scenes keep working. */}
       <body
-        className={`${jakarta.className} m-0 overflow-x-hidden bg-[#0d0d0d] p-0 antialiased`}
+        className={`${interTight.className} m-0 overflow-x-clip bg-black p-0 antialiased`}
       >
         <Navbar />
-        {/* The fixed sidebar would sit on top of the home hero text;
-            the footer carries the same links there. */}
-        {!isHome && <Social />}
+        <Social />
         {children}
         <Footer />
       </body>

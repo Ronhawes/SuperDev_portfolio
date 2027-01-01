@@ -1,59 +1,28 @@
-import React from "react"
-import {
-  AiOutlineGithub,
-  AiOutlineTwitter,
-  AiOutlineLinkedin,
-  AiOutlineYoutube,
-} from "react-icons/ai"
+"use client"
+import { usePathname } from "next/navigation"
+import { socials } from "@/lib/socials"
 
 const Social = () => {
+  const pathname = usePathname()
+  // The home page carries these links inside its closing scene.
+  if (pathname === "/") return null
+
   return (
-    <div className="hidden md:fixed md:bottom-0 md:z-10 md:block md:w-32 ">
-      <ul className=" flex flex-col items-center space-y-6 after:block after:h-28 after:w-0.5 after:bg-white">
-        <li>
-          <a href="https://github.com/Ronhawes" target="_blank" rel="noreferrer">
-            <AiOutlineGithub
-              className="cursor-pointer text-white transition-transform hover:-translate-y-1 "
-              size={25}
-            />
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://twitter.com/Ronhawes01"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <AiOutlineTwitter
-              className="cursor-pointer text-white transition-transform hover:-translate-y-1"
-              size={25}
-            />
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://www.linkedin.com/in/ronnie-maganga-a63b7b23a"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <AiOutlineLinkedin
-              className="cursor-pointer text-white transition-transform hover:-translate-y-1 "
-              size={25}
-            />
-          </a>
-        </li>
-        <li className="last:pb-6">
-          <a
-            href="https://www.youtube.com/@ronhawes3453"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <AiOutlineYoutube
-              className="cursor-pointer text-white transition-transform hover:-translate-y-1 "
-              size={25}
-            />
-          </a>
-        </li>
+    <div className="hidden xl:fixed xl:bottom-0 xl:z-10 xl:block xl:w-24">
+      <ul className="flex flex-col items-center space-y-6 after:block after:h-28 after:w-px after:bg-white/60">
+        {socials.map(({ name, href, Icon }) => (
+          <li key={name}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="block text-white transition-colors hover:text-[#ff5c00]"
+            >
+              <span className="sr-only">{name}</span>
+              <Icon aria-hidden="true" size={25} />
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   )

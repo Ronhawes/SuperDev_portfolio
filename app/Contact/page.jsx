@@ -11,7 +11,17 @@ const ContactForm = () => {
   const formRef = useRef(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [showForm, setShowForm] = useState(false); // NEW STATE
+  const [showForm, setShowForm] = useState(false);
+  const [idea, setIdea] = useState('');
+
+  // An idea typed on the home page arrives as ?idea=… and opens the form.
+  useEffect(() => {
+    const sent = new URLSearchParams(window.location.search).get('idea');
+    if (sent) {
+      setIdea(sent.slice(0, 500));
+      setShowForm(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (bgRef.current) {
@@ -77,7 +87,7 @@ const ContactForm = () => {
               className="rounded-full shadow-lg"
             />
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mt-4 text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight mt-4 text-white">
             Have an Idea?
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-white mb-4">
@@ -138,6 +148,7 @@ const ContactForm = () => {
                   name="website_functionality"
                   id="website_functionality"
                   required
+                  defaultValue={idea}
                   rows={4}
                   className="w-full rounded-xl border border-white/20 bg-[#0d0d0d] px-4 py-3 text-white focus:border-[#ff5c00] focus:outline-none focus:ring-1 focus:ring-[#ff5c00]"
                 ></textarea>

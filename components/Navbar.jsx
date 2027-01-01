@@ -1,9 +1,11 @@
 "use client";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
 import Link from "next/link";
 import { Popover, Transition } from "@headlessui/react";
+import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { HiArrowRight, HiMenu, HiX } from "react-icons/hi";
+import { HiMenu, HiX } from "react-icons/hi";
+import { Glyph } from "@/components/home/Wordmark";
 
 const links = [
   { name: "Home", href: "/" },
@@ -14,54 +16,63 @@ const links = [
 
 export const Navbar = () => {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const reduced = useReducedMotion();
 
   return (
-    <Popover
-      className={`fixed top-0 z-50 w-full text-white transition-colors duration-300 ${
-        scrolled ? "bg-[#0d0d0d]/90 backdrop-blur" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-        <Link href="/" className="text-xl font-bold tracking-tight">
-          Ronnie Maganga
+    <Popover className="pointer-events-none fixed top-0 z-50 w-full text-white">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-black/90 to-transparent"
+      />
+      <div className="flex items-center justify-between px-6 py-5 md:grid md:grid-cols-3">
+        <Link href="/" className="pointer-events-auto justify-self-start">
+          <span className="sr-only">Ronnie Maganga, home</span>
+          <Glyph letter="R" className="h-7 w-7" />
         </Link>
 
-        <Popover.Button className="rounded-md p-2 md:hidden">
+        <Popover.Button className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full bg-[#1c1c1c] md:hidden">
           <span className="sr-only">Open menu</span>
-          <HiMenu aria-hidden="true" className="h-6 w-6" />
+          <HiMenu aria-hidden="true" className="h-5 w-5" />
         </Popover.Button>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map(({ name, href }) => (
-            <Link
-              key={name}
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              className={`underline-offset-8 hover:underline ${
-                pathname === href ? "font-bold" : "font-medium"
-              }`}
-            >
-              {name}
-            </Link>
-          ))}
-          <Link
-            href="/Contact"
-            className="group flex items-center gap-4 rounded-full bg-white py-1.5 pl-5 pr-1.5 text-sm font-semibold text-black"
-          >
-            Get in touch
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ff5c00] text-white transition-transform group-hover:translate-x-0.5">
-              <HiArrowRight aria-hidden="true" />
-            </span>
-          </Link>
+        <nav
+          aria-label="Main"
+          className="pointer-events-auto hidden justify-self-center rounded-full bg-[#1c1c1c] p-1 text-sm font-medium md:flex"
+        >
+          {links.map(({ name, href }) => {
+            const active = pathname === href;
+            return (
+              <Link
+                key={name}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`relative rounded-full px-4 py-2 transition-colors ${
+                  active ? "text-black" : "text-white/80 hover:text-white"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 36 }
+                    }
+                    className="absolute inset-0 rounded-full bg-white"
+                  />
+                )}
+                <span className="relative">{name}</span>
+              </Link>
+            );
+          })}
         </nav>
+
+        <Link
+          href="/Contact"
+          className="pointer-events-auto hidden justify-self-end text-sm font-medium underline-offset-8 hover:underline md:block"
+        >
+          Get in touch
+        </Link>
       </div>
 
       {/* Mobile menu */}
@@ -76,28 +87,27 @@ export const Navbar = () => {
       >
         <Popover.Panel
           focus
-          className="absolute inset-x-0 top-0 origin-top-right p-2 transition md:hidden"
+          className="pointer-events-auto absolute inset-x-0 top-0 origin-top-right p-2 transition md:hidden"
         >
           {({ close }) => (
-            <div className="rounded-3xl bg-[#161616] p-5 shadow-2xl">
+            <div className="rounded-3xl bg-[#1c1c1c] p-5 shadow-2xl">
               <div className="flex items-center justify-between">
-                <span className="text-xl font-bold">Ronnie Maganga</span>
-                <Popover.Button className="rounded-md p-2">
+                <span className="text-xl font-medium">Ronnie Maganga</span>
+                <Popover.Button className="grid h-11 w-11 place-items-center rounded-full">
                   <span className="sr-only">Close menu</span>
                   <HiX aria-hidden="true" className="h-6 w-6" />
                 </Popover.Button>
               </div>
-              <div className="mt-4 space-y-4">
+              <div className="mt-4">
                 {[...links, { name: "Get in touch", href: "/Contact" }].map(
                   ({ name, href }) => (
                     <Link
                       key={name}
                       href={href}
                       onClick={() => close()}
-                      className={`block text-lg ${
-                        pathname === href
-                          ? "font-bold text-[#ff5c00]"
-                          : "font-medium"
+                      aria-current={pathname === href ? "page" : undefined}
+                      className={`block py-2.5 text-3xl font-medium tracking-tight ${
+                        pathname === href ? "text-[#ff5c00]" : ""
                       }`}
                     >
                       {name}
